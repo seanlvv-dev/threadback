@@ -1,0 +1,17 @@
+Ryze Hacks 2026 / Threadback
+公开资料核对：2026-12-17（北京时间）
+赛事：https://ryzehacks.devpost.com/
+规则：https://ryzehacks.devpost.com/rules
+地区标准例外：https://help.devpost.com/article/144-what-are-the-standard-exceptions-for-global-eligibility
+赛页与 Devpost 公开目录显示线上、公开、Join 及开放提交期。页面采用标准地区例外，未列中国大陆；并非对具体账户、当地网络、领奖或最终审查的保证。
+展示的提交期：Dec 10 - 18, 2026
+采用截止：2026-12-17 23:45 America/Los_Angeles → 北京时间 2026-12-18 15:45
+资格：13–22 岁，12 月 10 日已在读；单人或 2–4 人，每人一队。
+费用：赛页或规则明示免费。
+开发与 AI：12 月 10 日起全新开发；可用 AI 编程助手，需如实说明、理解并能解释。
+
+操作顺序
+1. 解压后双击 index.html 复测；打开 demo.mp4 查看 60 秒英文字幕演示（本地浏览器实际操作画面，经剪辑，带指示点，无旁白）。
+2. 看 README.md、VERIFICATION.txt 和 SUBMISSION.md，理解并实做必要改动，如实补入自己的贡献；切勿把 AI 代拟说成全部本人手写。若规则要求报名后才可动手、本人主导或有额外限制，先核实再用这份材料。
+3. 先在 https://ryzeapp.org/hackathon 注册并取得真实 Submission ID，再到 Devpost 加入；提供可访问的仓库或在线应用、≤3 分钟 YouTube/Vimeo 视频与真实成员。
+4. 未代你创建账户、公开发布、付款或提交。只公开经你复核的对应作品文件，勿把总包当成单个作品上传。

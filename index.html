@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Threadback · Study / accessible reading</title>
+<style>:root{--base:#f1f1ec;--ink:#203734;--accent:#216657;--pale:color-mix(in srgb,var(--accent) 8%,white);--line:color-mix(in srgb,var(--ink) 16%,white)}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.45 Arial, sans-serif}
+header,main,footer{width:min(1180px,95%);margin:auto}header{padding:24px 0 18px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}
+.logo{background:var(--ink);width:60px;height:60px;color:var(--base);border-radius:15px;display:grid;place-items:center;transform:rotate(-4deg);font-size:30px}
+h1,h2,h3,p{margin:0 0 10px}h1,h2,.big{font-family:Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(34px,4vw,50px);line-height:1;margin:4px 0}h2{font-size:27px}h3{font-size:17px}small,.muted{font-size:13px;color:#53616a}
+.tag,label,.k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.tag{color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:18px;padding:19px 0}
+aside,section,.box{border:1px solid var(--line);background:white;border-radius:17px;padding:20px;min-width:0;align-self:start}
+section{box-shadow:0 9px 25px #14223407}.box{border-radius:10px;background:var(--pale);padding:12px;margin:10px 0}.big{font-size:36px;line-height:1.14;display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{display:block;margin:10px 0 4px}button,textarea,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;max-width:100%;padding:9px 11px;background:white}
+button{font-weight:700;font-size:14px;cursor:pointer;line-height:1.25;margin:3px 0}button:hover{background:var(--pale);border-color:var(--accent)}button.primary,button.on{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;resize:vertical;font-size:15px}input,select{width:100%}input[type=range]{padding:0;accent-color:var(--accent)}input[type=checkbox]{width:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 5px;vertical-align:top}th{font-size:12px;text-transform:uppercase}td{font-size:15px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;padding-bottom:22px}code,pre{white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:#ffebad;padding:1px 2px}.err{color:#9f3038;font-weight:bold}svg{display:block;width:100%}p{overflow-wrap:anywhere}
+@media(max-width:710px){main{grid-template-columns:1fr}header{padding:15px 0}.logo{display:none}section,aside{padding:14px}.big{font-size:30px}td{font-size:13px}th,td{padding:6px 3px}}
+@media print{body{background:white}aside,button,footer{display:none}main{display:block}section{border:0;box-shadow:none}}
+.line{display:block;text-align:left;width:100%;font-size:20px;line-height:1.45;font-family:Georgia,serif;font-weight:400;padding:10px 14px}.large .line,.large textarea,.large #compare{font-size:26px;line-height:1.65}.contrast{--ink:black;--line:black;--accent:black;--base:white}.contrast small,.contrast .muted{color:#000}</style><header><div class="logo" aria-hidden="true">↩</div><div><div class="tag">Study / accessible reading</div><h1>Threadback</h1>Leave a question at the place where you stopped. Come back to an idea, not a page number.</div></header>
+<main><aside><h2>Reading desk</h2><label for="passage">Your text · on this device</label><textarea id="passage" rows="6" maxlength="8000">A city planted trees along two streets. Only the shaded street felt cooler at noon. But the shaded street also had less traffic. To isolate shade, compare streets with similar traffic and building height. Collect air temperature at the same time of day.</textarea><div class="row"><button id="load" class="primary">Read</button><button id="larger">Large type</button><button id="contrast">High contrast</button></div>
+<hr><label for="prompt">Question to return to</label><textarea id="prompt" rows="2" maxlength="240">What might explain the result besides shade?</textarea><div class="row"><button id="leave" class="primary">Park this thought</button><button id="wipe">Clear local data</button></div><small id="state"></small></aside><section aria-live="polite"><div id="desk"></div></section></main><footer><span>Threadback • Local-first prototype / v1.0</span><span id="notice">Nothing is sent to a server.</span></footer>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function download(name,data,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function note(s){$('notice').textContent=s}
+
+let pieces=[],index=2,mode='read',stored=false;
+function sliceText(raw){return (raw.match(/[^。！？.!?\n]+[。！？.!?]*/gu)||[]).map(x=>x.trim()).filter(Boolean)}
+function terms(t){return [...new Set((t.toLowerCase().replace(/\p{Script=Han}/gu,' $& ').match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>!['the','and','but','also','had','with','that','this','was','has','a','to','of','an'].includes(w)))]}
+function refresh(){
+$('leave').disabled=mode!=='read';$('prompt').disabled=mode!=='read';$('passage').hidden=mode!=='read';$('load').hidden=mode!=='read';
+let h='<div class="tag">Sentence '+(index+1)+' / '+pieces.length+'</div>';
+if(mode==='read')h+='<h2>Where did you stop?</h2><p class="muted">Choose a sentence. Use ↑ / ↓ to move the bookmark.</p>'+pieces.map((s,i)=>'<button class="line '+(i===index?'on':'')+'" aria-pressed="'+(i===index)+'" data-i="'+i+'">'+esc(s)+'</button>').join('');
+else h+='<h2>'+esc($('prompt').value)+'</h2><p class="muted">Try recalling the idea before uncovering the original.</p><label for="answer">Your own words</label><textarea id="answer" rows="3" maxlength="500"></textarea><button id="reveal" class="primary">Compare with source</button> <button id="back">Resume reading</button><div id="compare"></div>';
+$('desk').innerHTML=h;document.querySelectorAll('.line').forEach(b=>b.onclick=()=>{index=Number(b.dataset.i);refresh();document.querySelector('.line.on').focus()});
+if(mode!=='read'){$('back').onclick=()=>{mode='read';forget();refresh()};$('reveal').onclick=()=>{
+const a=terms($('answer').value),src=terms(pieces[index]);const common=src.filter(w=>a.includes(w));$('compare').innerHTML='<div class="box"><b>Original</b><p>'+esc(pieces[index])+'</p>Shared words: '+esc(common.join(' · ')||'none')+'<hr>Other words to revisit: '+esc(src.filter(w=>!common.includes(w)).join(' · ')||'none')+'</div><small>Word overlap is a memory cue, not a grade. Synonyms will not match.</small>'}}}
+function forget(){try{localStorage.removeItem('threadback1')}catch{}stored=false;$('state').textContent='No saved thought.'}
+$('load').onclick=()=>{const p=sliceText($('passage').value);if(!p.length)return note('Add a passage first.');pieces=p;index=0;refresh()};
+$('leave').onclick=()=>{if(!pieces.length||!$('prompt').value.trim())return note('Add a question first.');if(sliceText($('passage').value).join('\n')!==pieces.join('\n'))return note('Text changed. Choose Read before parking.');mode='parked';try{localStorage.setItem('threadback1',JSON.stringify({pieces,index,q:$('prompt').value}));stored=true}catch{}$('state').textContent=stored?'Saved locally. Reopen this file to resume.':'This browser offers session-only recall.';refresh()};
+$('wipe').onclick=()=>{forget();pieces=['Paste a passage and press Read.'];index=0;mode='read';$('passage').value=$('prompt').value='';refresh();note('Cleared this desk.')};
+$('larger').onclick=()=>document.body.classList.toggle('large');$('contrast').onclick=()=>document.body.classList.toggle('contrast');
+document.onkeydown=e=>{if(mode==='read'&&!['INPUT','TEXTAREA'].includes(e.target.tagName)&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();index=Math.max(0,Math.min(pieces.length-1,index+(e.key==='ArrowDown'?1:-1)));refresh();document.querySelector('.line.on').focus()}};
+pieces=sliceText($('passage').value);
+try{let s=JSON.parse(localStorage.getItem('threadback1'));if(s&&Array.isArray(s.pieces)&&s.pieces[s.index]){pieces=s.pieces;index=s.index;$('passage').value=pieces.join(' ');$('prompt').value=s.q;mode='parked';$('state').textContent='Welcome back. Reopened your saved thought.'}}catch{}refresh();
+</script></html>

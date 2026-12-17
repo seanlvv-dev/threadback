@@ -1,0 +1,22 @@
+Local Chromium · automated · 17 Dec 2026 Asia/Shanghai
+3 logic assertions passed. Demo steps exercised; 390px width overflow check passed.
+
+PASS    sliceText("Hello! 你好吗？").length===2
+
+PASS    terms("The A test test").join()==="test"
+
+PASS    sliceText("...").length===0
+
+Demo actions:
+1  : When reading is interrupted, a page number does not tell me what I was thinking.
+2  larger: A student can enlarge the text without reformatting the original material.
+3  contrast: High contrast works alongside large print. Each sentence is a keyboard target.
+4  .line:nth-of-type(3): I stop here. Less traffic is a possible explanation for a cooler street.
+5  leave: I leave myself a question, then park it. The selected sentence is hidden.
+6  @reload: I reload the page. Only one local bookmark is needed to restore the prompt.
+7  answer=There was less traffic on that street.: First I try to recall it in my own words, without seeing the correct sentence.
+8  reveal: I compare my answer with the source. Shared words help recall; they are not a score.
+9  back: I reopen the original paragraph. The exact sentence stays selected.
+10  wipe: Clear removes the local copy. This reading task never needs a cloud account.
+
+No organizer account, remote server or public repository was accessed in these tests.
